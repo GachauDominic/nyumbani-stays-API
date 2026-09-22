@@ -62,7 +62,7 @@ export const loginGuestController = async (req: Request, res: Response) => {
       guestLastName: guestExist.guestLastName,
       role: guestExist.role,
 
-      exp: Math.floor(Date.now() / 1000) + 60 // expire in 60sec
+      exp: Math.floor(Date.now() / 1000) + 60*60*24// expire in 1 hr
     }
 
     // generate JWT token

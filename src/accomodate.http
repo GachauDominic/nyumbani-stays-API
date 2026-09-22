@@ -29,6 +29,7 @@ GET http://localhost:3000/auth/hosts/getbyid/1ba7b56f-84ca-43e2-8c07-13c5c27a33f
 GET http://localhost:3000/auth/hosts/get
 
 ### login host
+# @name login
 POST http://localhost:3000/auth/loginhost
 Content-Type: application/json
 
@@ -37,13 +38,16 @@ Content-Type: application/json
   "hostPasswordHash": "dompassword123"
 }
 
+###Extract the tokenfrom login response
+@token = {{login.response.body.token}}
+
 ### delete host
 DELETE http://localhost:3000/auth/hosts/delete/5f32515f-160c-43aa-ad29-80edb4e77075
 
 # ROOMS
 ###create a room
 POST http://localhost:3000/auth/rooms/create
-Bearer: <eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJob3N0UGFzc3dvcmRIYXNoIjoiJDJiJDA1JGsyWTROa1dpMi9CenhZUW9lemR3VWUwM3hndUNkV0lZbmR6a1NKMnJ3Q2Jzb2RVODBGSU4yIiwiaG9zdEFkbWluSWQiOiIxYmE3YjU2Zi04NGNhLTQzZTItOGMwNy0xM2M1YzI3YTMzZmIiLCJmaXJzdE5hbWUiOiJEb21pbmljIiwibGFzdE5hbWUiOiJNYWluYSIsInJvbGUiOiJob3N0QWRtaW4iLCJleHAiOjE3ODYyOTE5NTYsImlhdCI6MTc4NjIwNTU1Nn0.1MPz6EY3qJVr3PQym02v57nt_2UizgYrgJGkTDyaiHY>
+Authorization: Bearer {{token}}
 Content-Type: application/json
 
 [
@@ -78,6 +82,7 @@ Content-Type: application/json
 ]
 ### Get all rooms
 GET http://localhost:3000/auth/rooms/getall
+Authorization: Bearer {{token}}
 
 ###get room by num
 GET http://localhost:3000/auth/rooms/roombynum/4A

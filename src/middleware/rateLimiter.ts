@@ -2,7 +2,7 @@ import { RateLimiterMemory } from "rate-limiter-flexible";
 import { Request, Response, NextFunction } from "express";
 
 const rateLimiter = new RateLimiterMemory({
-  points: 10,
+  points: 50,
   duration: 60
 })
 

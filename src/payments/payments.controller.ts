@@ -76,7 +76,7 @@ export const updatepaymentController = async (req: Request, res: Response) => {
     if (!updatedPayment) return res.status(400).json({message: "Unable to update the payment"})
       return res.status(200).json({message: "Payment was successfully updated", data: payment})
   } catch (error: any) {
-    return res.status(500).json({erro: error.message})
+    return res.status(500).json({error: error.message})
   }
 };
 
