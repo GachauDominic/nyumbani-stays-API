@@ -35,3 +35,16 @@
 //     }
 //   }
 // }
+
+/// <reference types='cypress' />
+
+export {};
+declare global {
+  namespace Cypress {
+    interface Chainable {
+      getDataTest(value: string): Chainable<JQuery<HTMLElement>>;
+    }
+  }
+}
+
+Cypress.Commands.add("getDataTest", (selector) => cy.get(`[data-test="${selector}"]`));

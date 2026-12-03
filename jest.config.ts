@@ -22,7 +22,7 @@ const config: Config = {
   verbose: true,
     collectCoverage: true,
     coverageDirectory: 'coverage',
-    collectCoverageFrom: [`<rootDir>/src/**/*.ts`]
+    collectCoverageFrom: [`<rootDir>/src/**/*.ts`],
 
   testTimeout: 30000,
 };

@@ -1,6 +1,6 @@
 import { eq } from "drizzle-orm";
 import db from "../Drizzle/db";
-import { bookingsTable, guestsTable, TIBooking, TIRoom} from "../Drizzle/schema";
+import { bookingsTable, TIBooking, TIRoom} from "../Drizzle/schema";
 import bookings from "./booking.route";
 
 // create a booking
@@ -23,18 +23,9 @@ export const getBookingByIdService = async (bookingId:string) => {
 
 // get booking by guest id
 export const getBookingByGuestIdService = async (guestId:string) => {
-  const [booking] = await db.select({
-    bookingId: bookingsTable.bookingId,
-    bookingRoomNumber: bookingsTable.bookingRoomNumber,
-    totalAmount: bookingsTable.totalAmount,
-    bookingStatus: bookingsTable.bookingStatus,
-    guestId: guestsTable.guestId,
-    guestContact: guestsTable.guestContact
-  })
-  .from(bookingsTable)
-  .leftJoin(guestsTable, eq(bookingsTable.bookingGuestId, guestsTable.guestId))
-  .where(eq(guestsTable.guestId, guestId))
-  return booking
+  return await db.query.bookingsTable.findFirst({
+    where: eq(bookingsTable.bookingGuestId, guestId),
+  });
 };
 
 // update a booking by booking id

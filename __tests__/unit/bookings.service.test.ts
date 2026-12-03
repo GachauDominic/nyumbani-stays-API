@@ -1,6 +1,6 @@
 import { describe, it, beforeEach, afterEach, expect, jest } from "@jest/globals";
 import * as db from "../../src/Drizzle/db"
-import { bookingsTable, guestsTable, TIBooking } from "../../src/Drizzle/schema";
+import { bookingsTable, TIBooking } from "../../src/Drizzle/schema";
 import { createBookingService, deleteBookingService, getAllBookingsService, getBookingByGuestIdService, getBookingByIdService, updateBookingService } from "../../src/bookings/booking.service"
 
 const valueBookingMock = {
@@ -158,55 +158,25 @@ describe("roomServices", ()=>{
   })
   
   describe("getBookingByGuestIdService", ()=>{
-    it("should return a booking by guestid", async () => {
+    it("should return the complete booking for a guest", async () => {
       const guestId = "hjjd0hjd-dj"
-      const resultMock = [{
-        bookingId: "a998d2e6c18a",
-        bookingRoomNumber: "5A",
-        totalAmount: "4500.00",
-        bookingStatus: "assigned",
-        guestId: "dct-oijoi",
-        guestContact: "074567097"
-      }]
-      const whereMock = jest.fn().mockResolvedValue([resultMock])
-      const leftJoinMock = jest.fn().mockReturnValue({where: whereMock})
-      const fromMock = jest.fn().mockReturnValue({leftJoin: leftJoinMock})
-      ;(db.select as jest.Mock).mockReturnValue({from: fromMock})
+      ;(db.query.bookingsTable.findFirst as jest.Mock).mockResolvedValue(valueBookingMock)
 
       const result = await getBookingByGuestIdService(guestId)
-      expect(db.select).toHaveBeenCalledWith(
-        {bookingId: bookingsTable.bookingId,
-        bookingRoomNumber: bookingsTable.bookingRoomNumber,
-        totalAmount: bookingsTable.totalAmount,
-        bookingStatus: bookingsTable.bookingStatus,
-        guestId: guestsTable.guestId,
-        guestContact: guestsTable.guestContact}
-      )
-      expect(fromMock).toHaveBeenCalledWith(bookingsTable)
-      expect(leftJoinMock).toHaveBeenCalledWith(guestsTable, expect.anything())
-      expect(whereMock).toHaveBeenCalledWith(expect.anything())
-      expect(result).toEqual(resultMock)
+      expect(db.query.bookingsTable.findFirst).toHaveBeenCalledWith({
+        where: expect.anything(),
+      })
+      expect(result).toEqual(valueBookingMock)
     })
 
-    it("should return null if no found", async () => {
+    it("should return undefined when no booking is found", async () => {
       const guestId = "hjjd0hjd-dj"
-      const whereMock = jest.fn().mockResolvedValue([])
-      const leftJoinMock = jest.fn().mockReturnValue({where: whereMock})
-      const fromMock = jest.fn().mockReturnValue({leftJoin: leftJoinMock})
-      ;(db.select as jest.Mock).mockReturnValue({from: fromMock})
+      ;(db.query.bookingsTable.findFirst as jest.Mock).mockResolvedValue(undefined)
 
       const result = await getBookingByGuestIdService(guestId)
-      expect(db.select).toHaveBeenCalledWith(
-        {bookingId: bookingsTable.bookingId,
-        bookingRoomNumber: bookingsTable.bookingRoomNumber,
-        totalAmount: bookingsTable.totalAmount,
-        bookingStatus: bookingsTable.bookingStatus,
-        guestId: guestsTable.guestId,
-        guestContact: guestsTable.guestContact}
-      )
-      expect(fromMock).toHaveBeenCalledWith(bookingsTable)
-      expect(leftJoinMock).toHaveBeenCalledWith(guestsTable, expect.anything())
-      expect(whereMock).toHaveBeenCalledWith(expect.anything())
+      expect(db.query.bookingsTable.findFirst).toHaveBeenCalledWith({
+        where: expect.anything(),
+      })
       expect(result).toBeUndefined()
     })
   })

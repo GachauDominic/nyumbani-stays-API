@@ -1,0 +1,10 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "rootDir": "..",
+    "types": ["cypress", "node"]
+  },
+  "include": ["./**/*.ts", "../cypress.config.ts"],
+  "exclude": ["../node_modules"]
+}
