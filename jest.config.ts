@@ -1,19 +1,29 @@
-import { Config } from 'jest'
+import type { Config } from "jest";
 
 const config: Config = {
-  preset: "ts-jest",
-  globals: {
-    "ts-jest": {
-      tsconfig: "tsconfig.test.json"
-    }
+  transform: {
+    "^.+\\.ts$": [
+      "babel-jest",
+      {
+        presets: [
+          [
+            "@babel/preset-env",
+            {
+              targets: { node: "current" },
+              modules: "commonjs",
+            },
+          ],
+          "@babel/preset-typescript",
+        ],
+      },
+    ],
   },
   testEnvironment: "node",
   verbose: true,
-//   collectCoverage: true,
-//   coverageDirectory: 'coverage',
-//   collectCoverageFrom: [`<rootDir>/src/**/*.ts`]
+    collectCoverage: true,
+    coverageDirectory: 'coverage',
+    collectCoverageFrom: [`<rootDir>/src/**/*.ts`]
 
-testTimeout: 30000,
-
-}
-export default config
+  testTimeout: 30000,
+};
+export default config;
