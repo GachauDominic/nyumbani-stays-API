@@ -1,3 +1,4 @@
+import "dotenv/config";
 import approvals from "./approvals/approvals.route";
 import host from "./auth/auth.router";
 import bookings from "./bookings/booking.route";
@@ -23,7 +24,10 @@ const initializeApp = (): Express => {
   // app.use(express.urlencoded({extended: false}));
   app.use(
     cors({
-      origin: ["http://localhost:5173", "http://localhost:4173"],
+      origin: process.env.CLIENT_URL as
+        | string
+        | "http://localhost:5173"
+        | "http://localhost:4173",
       methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
     }),
   );
