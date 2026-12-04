@@ -12,6 +12,8 @@ import express from "express";
 import type { Express } from "express";
 import cors from "cors";
 
+declare const process: { env: Record<string, string | undefined> };
+
 const initializeApp = (): Express => {
   // const express = require('express')
   const app = express();
@@ -24,10 +26,7 @@ const initializeApp = (): Express => {
   // app.use(express.urlencoded({extended: false}));
   app.use(
     cors({
-      origin: process.env.CLIENT_URL as
-        | string
-        | "http://localhost:5173"
-        | "http://localhost:4173",
+      origin: process.env.CLIENT_URL as string,
       methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
     }),
   );
