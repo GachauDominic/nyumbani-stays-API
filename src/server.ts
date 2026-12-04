@@ -24,10 +24,22 @@ const initializeApp = (): Express => {
   //middlewares
   // {handles url-encoded data ie => form data. By pulling out data as a parameter when it comes in as a URL}
   // app.use(express.urlencoded({extended: false}));
+  const allowedOrigins = (process.env.CLIENT_URL ?? "")
+    .split(",")
+    .map((origin) => origin.trim().replace(/\/+$/, ""))
+    .filter(Boolean);
+
   app.use(
     cors({
-      origin: process.env.CLIENT_URL as string,
+      origin: (origin, callback) => {
+        if (!origin || allowedOrigins.length === 0 || allowedOrigins.includes(origin)) {
+          callback(null, true);
+          return;
+        }
+        callback(null, false);
+      },
       methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
+      allowedHeaders: ["Content-Type", "Authorization"],
     }),
   );
 
