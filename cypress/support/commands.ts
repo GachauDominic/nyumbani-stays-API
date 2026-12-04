@@ -58,8 +58,8 @@ Cypress.Commands.add("getDataTest", (selector) =>
 Cypress.Commands.add(
   "loginAsHost",
   (
-    email = process.env.MOCK_EMAIL as string,
-    password = process.env.MOCK_PASS as string,
+    email = Cypress.expose("e2eHostEmail") as string,
+    password = Cypress.expose("e2eHostPassword") as string,
   ) => {
     cy.visit("/login");
 
@@ -96,8 +96,8 @@ Cypress.Commands.add(
 Cypress.Commands.add(
   "loginAsGuest",
   (
-    guestContact = process.env.GUEST_CONTACT as string,
-    guestPassword = process.env.GUEST_PASSWORD as string,
+    guestContact = Cypress.expose("e2eHostEmail") as string,
+    guestPassword = Cypress.expose("e2eHostPassword") as string,
   ) => {
     cy.visit("/login");
 
