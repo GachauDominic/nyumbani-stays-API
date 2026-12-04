@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "tsx watch src/serverport.ts",
     "build": "tsc -p tsconfig.build.json",
-    "start": "pnpm run build && node dist/server.js",
+    "start": "pnpm run build && node dist/serverport.js",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "tsx src/Drizzle/migrate.ts",
     "db:seed": "tsx src/Drizzle/seed.ts",
