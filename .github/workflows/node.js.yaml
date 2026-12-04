@@ -1,0 +1,51 @@
+name: Node.js CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 12.5.1
+          run_install: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Run unit tests
+        run: pnpm exec jest __tests__/unit --runInBand --coverage=false
+        env:
+          Database_URL: postgresql://ci:ci@127.0.0.1:5432/ci
+
+      - name: Run mocked controller integration tests
+        run: >-
+          pnpm exec jest
+          __tests__/intergration/bookings.controller.test.ts
+          __tests__/intergration/guests.controller.test.ts
+          __tests__/intergration/approvals.controller.test.ts
+          --runInBand --coverage=false
+        env:
+          Database_URL: postgresql://ci:ci@127.0.0.1:5432/ci
+
+      - name: Build
+        run: pnpm run build

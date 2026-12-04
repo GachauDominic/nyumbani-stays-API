@@ -27,7 +27,7 @@ export const sendMail = async (
       },
     } as SMTPTransport.Options)
 
-    const mailOptions: nodemailer.SendMailOptions = {
+    const mailOptions = {
       from: emailUser || process.env.EMAIL_USER,
       to: email,
       subject: subject,
