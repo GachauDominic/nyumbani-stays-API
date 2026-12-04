@@ -44,8 +44,8 @@ declare global {
   namespace Cypress {
     interface Chainable {
       getDataTest(value: string): Chainable<JQuery<HTMLElement>>;
-      loginAsHost(email?: string, password?: string): Chainable<void>;
-      loginAsGuest(guestContact?: string, password?: string): Chainable<void>;
+      loginHost(email?: string, password?: string): Chainable<void>;
+      loginGuest(guestContact?: string, password?: string): Chainable<void>;
     }
   }
 }
@@ -56,7 +56,7 @@ Cypress.Commands.add("getDataTest", (selector) =>
 
 // login as host
 Cypress.Commands.add(
-  "loginAsHost",
+  "loginHost",
   (
     email = Cypress.expose("e2eHostEmail") as string,
     password = Cypress.expose("e2eHostPassword") as string,
@@ -94,10 +94,10 @@ Cypress.Commands.add(
 
 // login as guest
 Cypress.Commands.add(
-  "loginAsGuest",
+  "loginGuest",
   (
-    guestContact = Cypress.expose("e2eHostEmail") as string,
-    guestPassword = Cypress.expose("e2eHostPassword") as string,
+    guestContact = Cypress.expose("e2eGuestContact") as string,
+    guestPassword = Cypress.expose("e2eGuestPassword") as string,
   ) => {
     cy.visit("/login");
 
