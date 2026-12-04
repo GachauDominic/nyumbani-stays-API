@@ -38,13 +38,94 @@
 
 /// <reference types='cypress' />
 
+/* eslint-disable @typescript-eslint/no-namespace */
 export {};
 declare global {
   namespace Cypress {
     interface Chainable {
       getDataTest(value: string): Chainable<JQuery<HTMLElement>>;
+      loginAsHost(email?: string, password?: string): Chainable<void>;
+      loginAsGuest(guestContact?: string, password?: string): Chainable<void>;
     }
   }
 }
 
-Cypress.Commands.add("getDataTest", (selector) => cy.get(`[data-test="${selector}"]`));
+Cypress.Commands.add("getDataTest", (selector) =>
+  cy.get(`[data-test="${selector}"]`),
+);
+
+// login as host
+Cypress.Commands.add(
+  "loginAsHost",
+  (
+    email = process.env.MOCK_EMAIL as string,
+    password = process.env.MOCK_PASS as string,
+  ) => {
+    cy.visit("/login");
+
+    cy.getDataTest("login-card").should("be.visible");
+
+    cy.getDataTest("login-host-tab")
+      .should("be.visible")
+      .should("have.attr", "type", "button")
+      .should("contain.text", "I'm a host")
+      .click()
+      .wait(2000);
+
+    cy.getDataTest("login-host-form").should("be.visible");
+
+    cy.getDataTest("login-host-email")
+      .should("be.visible")
+      .should("have.attr", "type", "email")
+      .type(email);
+
+    cy.getDataTest("login-host-password")
+      .should("be.visible")
+      .should("have.attr", "type", "password")
+      .type(password);
+
+    cy.getDataTest("login-host-submit")
+      .should("be.visible")
+      .should("have.attr", "type", "submit")
+      .click()
+      .wait(2000);
+  },
+);
+
+// login as guest
+Cypress.Commands.add(
+  "loginAsGuest",
+  (
+    guestContact = process.env.GUEST_CONTACT as string,
+    guestPassword = process.env.GUEST_PASSWORD as string,
+  ) => {
+    cy.visit("/login");
+
+    cy.getDataTest("login-card").should("be.visible");
+
+    cy.getDataTest("login-guest-tab")
+      .should("be.visible")
+      .should("have.attr", "type", "button")
+      .should("contain.text", "I'm a guest")
+      .click()
+      .wait(2000);
+
+    cy.getDataTest("login-guest-form").should("be.visible");
+
+    cy.getDataTest("login-guest-contact")
+      .should("be.visible")
+      .should("have.attr", "type", "text")
+      .type(guestContact);
+
+    cy.getDataTest("login-guest-password")
+      .should("be.visible")
+      .should("have.attr", "type", "password")
+      .type(guestPassword);
+
+    cy.getDataTest("login-guest-submit")
+      .should("be.visible")
+      .should("have.attr", "type", "submit")
+      .click()
+      .wait(2000);
+  },
+);
