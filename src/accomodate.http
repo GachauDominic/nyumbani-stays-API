@@ -152,7 +152,7 @@ POST http://localhost:3000/auth/guest/login
 Content-Type: application/json
 
 {
-  "guestContact": "0747892890"
+  "guestContact": "0700090900"
 }
 
 ### Get all guests

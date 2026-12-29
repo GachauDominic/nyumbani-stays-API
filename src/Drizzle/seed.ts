@@ -1,6 +1,14 @@
 import { randomUUID } from "node:crypto";
 import db from "./db";
-import { bookingsTable, guestsTable, hostAdminTable, paymentsTable, reviewsTable, roomApprovalTable, roomsTable } from "./schema";
+import {
+  bookingsTable,
+  guestsTable,
+  hostAdminTable,
+  paymentsTable,
+  reviewsTable,
+  roomApprovalTable,
+  roomsTable,
+} from "./schema";
 
 // CRUD OPERATIONS
 // C - CREATE
@@ -28,57 +36,63 @@ async function seed() {
         lastName: "Maina",
         hostEmail: "dommaina@example.com",
         hostContact: "0712345678",
-        hostPasswordHash: "password123"
-      }
+        hostPasswordHash: "dompassword123",
+      },
     ]);
 
     // {rooms insertion}
     await db.insert(roomsTable).values([
       {
         roomNumber: "1A",
-        roomDescription: "Bedsitter: one bathroom, one bed, dinner and breakfast included",
-        address: "Pamki Building, Kimathi way Nyeri down town",
-        maxGuest: 2,
-        pricePerNight: "1500.00"
-      },
-      {
-        roomNumber: "2A",
-        roomDescription: "Bedsitter: one bathroom, dinner and breakfast included",
-        address: "Pamki Building, Kimathi way Nyeri down town",
-        maxGuest: 2,
-        pricePerNight: "1500.00"
-      },
-      {
-        roomNumber: "3A",
-        roomDescription: "One bedroom: one bathroom, one dinning room, dinner and breakfast included",
-        address: "Pamki Building, Kimathi way Nyeri down town",
-        maxGuest: 3,
-        pricePerNight: "2000.00"
-      },
-      {
-        roomNumber: "4A",
-        roomDescription: "One bedroom: one bathroom, one dinning room, dinner and breakfast included",
-        address: "Pamki Building, Kimathi way Nyeri down town",
-        maxGuest: 3,
-        pricePerNight: "2000.00",
-        roomstatus: "booked"
-      },
-      {
-        roomNumber: "5A",
-        roomDescription: "Bedsitter: one bathroom, one bed, dinner and breakfast included",
+        roomDescription:
+          "Bedsitter: one bathroom, one bed, dinner and breakfast included",
         address: "Pamki Building, Kimathi way Nyeri down town",
         maxGuest: 2,
         pricePerNight: "1500.00",
-        roomstatus: "occupied"
+      },
+      {
+        roomNumber: "2A",
+        roomDescription:
+          "Bedsitter: one bathroom, dinner and breakfast included",
+        address: "Pamki Building, Kimathi way Nyeri down town",
+        maxGuest: 2,
+        pricePerNight: "1500.00",
+      },
+      {
+        roomNumber: "3A",
+        roomDescription:
+          "One bedroom: one bathroom, one dinning room, dinner and breakfast included",
+        address: "Pamki Building, Kimathi way Nyeri down town",
+        maxGuest: 3,
+        pricePerNight: "2000.00",
+      },
+      {
+        roomNumber: "4A",
+        roomDescription:
+          "One bedroom: one bathroom, one dinning room, dinner and breakfast included",
+        address: "Pamki Building, Kimathi way Nyeri down town",
+        maxGuest: 3,
+        pricePerNight: "2000.00",
+        roomstatus: "booked",
+      },
+      {
+        roomNumber: "5A",
+        roomDescription:
+          "Bedsitter: one bathroom, one bed, dinner and breakfast included",
+        address: "Pamki Building, Kimathi way Nyeri down town",
+        maxGuest: 2,
+        pricePerNight: "1500.00",
+        roomstatus: "occupied",
       },
       {
         roomNumber: "6A",
-        roomDescription: "Two bedroom: one bathroom, one bedrooms, one dinning room, dinner and breakfast included",
+        roomDescription:
+          "Two bedroom: one bathroom, one bedrooms, one dinning room, dinner and breakfast included",
         address: "Pamki Building, Kimathi way Nyeri down town",
         maxGuest: 2,
         pricePerNight: "3500.00",
-        roomstatus: "occupied"
-      }
+        roomstatus: "occupied",
+      },
     ]);
 
     // {guests insertion}
@@ -89,8 +103,7 @@ async function seed() {
         guestLastName: "Kiai",
         guestContact: "0795063598",
         guestEmail: "johnkiai@example.com",
-        guestPassword: "jkiai@123"
-
+        guestPassword: "jkiai@123",
       },
       {
         guestId: guestId2,
@@ -98,8 +111,7 @@ async function seed() {
         guestLastName: "Nduta",
         guestContact: "0725638931",
         guestEmail: "mnduta@example.com",
-        guestPassword: "mnduta@123"
-
+        guestPassword: "mnduta@123",
       },
       {
         guestId: guestId3,
@@ -107,8 +119,8 @@ async function seed() {
         guestLastName: "Kiamba",
         guestContact: "0747892890",
         guestEmail: "johnkiamba@example.com",
-        guestPassword: "jkiamba@123"
-      }
+        guestPassword: "jkiamba@123",
+      },
     ]);
 
     // {bookings insertion}
